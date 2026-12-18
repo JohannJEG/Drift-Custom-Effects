@@ -1,0 +1,116 @@
+{
+  "id": "user.shake_oscillate",
+  "displayName": "Shake Oscillate",
+  "category": "impact",
+  "keywords": [
+    "shake",
+    "oscillation",
+    "camera shake",
+    "camera movement",
+    "wobble",
+    "rotation",
+    "motion"
+  ],
+  "description": "Creates smooth, periodic horizontal and vertical movement with oscillating rotation. Movement and Rotation Amount controls are centered at 0.5 (neutral); moving away from 0.5 increases oscillation strength, while crossing 0.5 reverses its direction. Global Amount scales all three motions. Each oscillator has an independent phase control.",
+  "order": 900,
+  "backend": "gpu",
+  "parameters": [
+    {
+      "identifier": "u_global_amount",
+      "displayName": "Global Amount",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 1.0
+    },
+    {
+      "identifier": "u_movement_amount_x",
+      "displayName": "Mov Amt X",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "u_movement_speed_x",
+      "displayName": "Mov Speed X",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.191
+    },
+    {
+      "identifier": "u_movement_phase_x",
+      "displayName": "Mov Phase X",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.459
+    },
+    {
+      "identifier": "u_movement_amount_y",
+      "displayName": "Mov Amt Y",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "u_movement_speed_y",
+      "displayName": "Mov Speed Y",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.374
+    },
+    {
+      "identifier": "u_movement_phase_y",
+      "displayName": "Mov Phase Y",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.74
+    },
+    {
+      "identifier": "u_rotation_amount",
+      "displayName": "Rotation Amt",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.5
+    },
+    {
+      "identifier": "u_rotation_speed",
+      "displayName": "Rotation Speed",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.389
+    },
+    {
+      "identifier": "u_rotation_phase",
+      "displayName": "Rotation Phase",
+      "type": "float",
+      "minValue": 0,
+      "maxValue": 1,
+      "defaultValue": 0.332
+    }
+  ],
+  "pipeline": {
+    "intermediateBuffers": [],
+    "passes": [
+      {
+        "passIndex": 0,
+        "fragmentShader": "main.frag",
+        "inputs": [
+          {
+            "type": "source_texture"
+          }
+        ],
+        "output": {
+          "type": "canvas"
+        }
+      }
+    ]
+  }
+}
